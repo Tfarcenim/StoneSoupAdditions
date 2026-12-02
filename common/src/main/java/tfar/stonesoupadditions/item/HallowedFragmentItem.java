@@ -29,7 +29,7 @@ public class HallowedFragmentItem extends Item implements GeoItem {
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
         super.inventoryTick(stack, level, entity, slotId, isSelected);
         if (!level.isClientSide && entity instanceof LivingEntity livingEntity) {
-            livingEntity.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED,20,1,true,true));
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED,22,1,true,true));
         }
     }
 

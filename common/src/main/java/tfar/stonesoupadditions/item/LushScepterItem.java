@@ -1,5 +1,6 @@
 package tfar.stonesoupadditions.item;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -14,9 +15,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import tfar.stonesoupadditions.PlayerDuck;
+import tfar.stonesoupadditions.StoneSoupAdditions;
 import tfar.stonesoupadditions.entity.LushScepterHookEntity;
 
 public class LushScepterItem extends Item {
+
+    public static final ResourceLocation LUSH_SCEPTER_IMMOBILIZE = StoneSoupAdditions.id("lush_scepter_immobilize");
+
+
     public LushScepterItem(Properties properties) {
         super(properties);
     }

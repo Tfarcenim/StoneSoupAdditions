@@ -20,6 +20,9 @@ import tfar.stonesoupadditions.ClientControls;
 import tfar.stonesoupadditions.attachments.DataAttachmentUtil;
 import tfar.stonesoupadditions.init.SSAItems;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class DuelingShieldItem extends ShieldItem {
 
     public DuelingShieldItem(Properties properties) {
@@ -50,6 +53,7 @@ public class DuelingShieldItem extends ShieldItem {
         Vec3 force = player.getDeltaMovement();
         if (entity instanceof LivingEntity livingEntity) {
             livingEntity.knockback(force.length(), -force.x, -force.z);
+            livingEntity.hurt(player.damageSources().playerAttack(player),4);
         }
     }
 
@@ -71,24 +75,26 @@ public class DuelingShieldItem extends ShieldItem {
         long time = player.level().getGameTime();
         boolean hasClickedLeftRecently = clientControls.recentlyHoldingLeftClick(time);
         boolean hasClickedRightRecently = clientControls.recentlyHoldingRightClick(time);
-        int shields = getShieldCount(player);
-        if (player.isShiftKeyDown() && hasClickedRightRecently && hasClickedLeftRecently && shields > 0) {
-            double force = shields * 2;
+        List<InteractionHand> shields = getShieldCount(player);
+        if (player.isShiftKeyDown() && hasClickedRightRecently && hasClickedLeftRecently && !shields.isEmpty()) {
+            double force = shields.size() * 2;
             player.addDeltaMovement(player.getLookAngle().scale(force));
             player.hurtMarked = true;
             DataAttachmentUtil.setDashing(player);
-
+            for (InteractionHand interactionHand : shields) {
+                player.getCooldowns().addCooldown(player.getItemInHand(interactionHand).getItem(),60);
+            }
         }
     }
 
-    public static int getShieldCount(Player player) {
-        int shields = 0;
+    public static List<InteractionHand> getShieldCount(Player player) {
+        List<InteractionHand> list = new ArrayList<>();
         if (player.getMainHandItem().is(SSAItems.DUELING_SHIELD)) {
-            shields++;
+            list.add(InteractionHand.MAIN_HAND);
         }
         if (player.getOffhandItem().is(SSAItems.DUELING_SHIELD)) {
-            shields++;
+            list.add(InteractionHand.OFF_HAND);
         }
-        return shields;
+        return list;
     }
 }
