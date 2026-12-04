@@ -7,6 +7,8 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeMap;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -22,6 +24,7 @@ import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -34,6 +37,7 @@ import tfar.stonesoupadditions.entity.StileEntity;
 import tfar.stonesoupadditions.init.SSAEntityTypes;
 import tfar.stonesoupadditions.init.SSAItems;
 import tfar.stonesoupadditions.item.GS04Item;
+import tfar.stonesoupadditions.item.LushScepterItem;
 import tfar.stonesoupadditions.network.PacketHandler;
 import tfar.stonesoupadditions.platform.NeoForgePlatformHelper;
 import tfar.stonesoupadditions.platform.Services;
@@ -53,6 +57,7 @@ public class StoneSoupAdditionsNeoForge {
         eventBus.addListener(this::network);
         NeoForge.EVENT_BUS.addListener(this::onUseItem);
         NeoForge.EVENT_BUS.addListener(this::attemptTeleport);
+        NeoForge.EVENT_BUS.addListener(this::entityTick);
     }
 
     public void register(RegisterEvent event) {
@@ -69,15 +74,33 @@ public class StoneSoupAdditionsNeoForge {
 
     public static boolean isHooked(Entity entity) {
         AABB aabb = entity.getBoundingBox();
-        List<Entity> entityList = entity.level().getEntities(entity,aabb);
+        List<Entity> entityList = entity.level().getEntities(entity, aabb);
         return entityList.stream().anyMatch(entity1 -> entity1 instanceof LushScepterHookEntity lushScepterHookEntity &&
-                lushScepterHookEntity.getHookedIn() ==entity);
+                lushScepterHookEntity.getHookedIn() == entity);
     }
 
     void attemptTeleport(EntityTeleportEvent event) {
         Entity entity = event.getEntity();
         if (isHooked(entity)) {
             event.setCanceled(true);
+        }
+    }
+
+    void entityTick(EntityTickEvent.Pre event) {
+        Entity entity = event.getEntity();
+        if (!entity.level().isClientSide()) {
+            if (entity instanceof LivingEntity livingEntity) {
+                AttributeMap attributeMap = livingEntity.getAttributes();
+                if (isHooked(livingEntity)) {
+                    if (!attributeMap.hasModifier(Attributes.MOVEMENT_SPEED, LushScepterItem.LUSH_SCEPTER_IMMOBILIZE)) {
+                        attributeMap.addTransientAttributeModifiers(LushScepterItem.LUSH_SCEPTER_IMMOBILIZE_MODIFIER);
+                    }
+                } else {
+                    if (attributeMap.hasModifier(Attributes.MOVEMENT_SPEED, LushScepterItem.LUSH_SCEPTER_IMMOBILIZE)) {
+                        attributeMap.removeAttributeModifiers(LushScepterItem.LUSH_SCEPTER_IMMOBILIZE_MODIFIER);
+                    }
+                }
+            }
         }
     }
 
@@ -95,7 +118,7 @@ public class StoneSoupAdditionsNeoForge {
                     resistanceLevel++;
                 }
                 if (resistanceLevel > 0) {
-                    player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 25, resistanceLevel - 1,true,false));
+                    player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 25, resistanceLevel - 1, true, false));
                 }
             }
 

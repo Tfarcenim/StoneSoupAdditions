@@ -23,7 +23,8 @@ public class SSAItems {
             new Item.Properties().durability(2048).attributes(DuelingShieldItem.createAttributes( 9, -2.2F))
                     .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE,false)));
 
-    public static final HallowedFragmentItem HALLOWED_FRAGMENT = register("hallowed_fragment",new HallowedFragmentItem(new Item.Properties()));
+    public static final HallowedFragmentItem HALLOWED_FRAGMENT = register("hallowed_fragment",
+            Services.PLATFORM.hallowedFragmentItem(new Item.Properties()));
 
     public static final Item HEART_OF_FIRE = register("heart_of_fire",new BlockItem(SSABlocks.HEART_OF_FIRE,new Item.Properties()));
 

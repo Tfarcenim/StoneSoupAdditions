@@ -1,5 +1,8 @@
 package tfar.stonesoupadditions.item;
 
+import com.google.common.collect.ImmutableMultimap;
+import com.google.common.collect.Multimap;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -9,6 +12,9 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -22,6 +28,10 @@ public class LushScepterItem extends Item {
 
     public static final ResourceLocation LUSH_SCEPTER_IMMOBILIZE = StoneSoupAdditions.id("lush_scepter_immobilize");
 
+    public static final Multimap<Holder<Attribute>, AttributeModifier> LUSH_SCEPTER_IMMOBILIZE_MODIFIER =
+            ImmutableMultimap.of(Attributes.MOVEMENT_SPEED, new AttributeModifier(
+                    LUSH_SCEPTER_IMMOBILIZE, -1,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
     public LushScepterItem(Properties properties) {
         super(properties);

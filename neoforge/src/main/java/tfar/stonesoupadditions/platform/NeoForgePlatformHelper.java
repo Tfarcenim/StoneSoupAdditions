@@ -37,6 +37,8 @@ import tfar.stonesoupadditions.entity.StileEntity;
 import tfar.stonesoupadditions.client.CurioButton;
 import tfar.stonesoupadditions.item.GS04Item;
 import tfar.stonesoupadditions.item.GS04NeoForgeItem;
+import tfar.stonesoupadditions.item.HallowedFragmentItem;
+import tfar.stonesoupadditions.item.HallowedFragmentItemNeoForge;
 import tfar.stonesoupadditions.network.client.S2CModPacket;
 import tfar.stonesoupadditions.network.server.C2SModPacket;
 import tfar.stonesoupadditions.platform.services.IPlatformHelper;
@@ -179,6 +181,11 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
     public GS04Item gsO4Item(Item.Properties properties) {
         return new GS04NeoForgeItem(properties);
+    }
+
+    @Override
+    public HallowedFragmentItem hallowedFragmentItem(Item.Properties properties) {
+        return new HallowedFragmentItemNeoForge(properties);
     }
 
     /**

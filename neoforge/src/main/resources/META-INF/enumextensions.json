@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "STONESOUPADDITIONS_HIGH_ITEM",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "tfar/stonesoupadditions/CustomEnums",
+        "field": "CUSTOM_ARM_POSE"
+      }
+    }
+  ]
+}

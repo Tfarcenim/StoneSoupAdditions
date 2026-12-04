@@ -10,6 +10,7 @@ import net.minecraft.world.level.Level;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.constant.DefaultAnimations;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class HallowedFragmentItem extends Item implements GeoItem {
@@ -22,7 +23,7 @@ public class HallowedFragmentItem extends Item implements GeoItem {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-
+        controllers.add(DefaultAnimations.genericIdleController(this));
     }
 
     @Override

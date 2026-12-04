@@ -21,6 +21,7 @@ import tfar.stonesoupadditions.ContainerFactory;
 import tfar.stonesoupadditions.attachments.CommonDataAttachment;
 import tfar.stonesoupadditions.entity.StileEntity;
 import tfar.stonesoupadditions.item.GS04Item;
+import tfar.stonesoupadditions.item.HallowedFragmentItem;
 import tfar.stonesoupadditions.network.client.S2CModPacket;
 import tfar.stonesoupadditions.network.server.C2SModPacket;
 
@@ -104,6 +105,8 @@ public interface IPlatformHelper {
     boolean onProjectileImpact(Projectile projectile, HitResult hitResult);
 
     GS04Item gsO4Item(Item.Properties properties);
+
+    HallowedFragmentItem hallowedFragmentItem(Item.Properties properties);
 
     void setMayFly(ServerPlayer player, boolean mayFly);
 
